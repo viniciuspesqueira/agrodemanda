@@ -1,0 +1,3 @@
+# Cloudflare Pages / Netlify: qualquer endereço (ex.: /secretaria/kanban) devolve o index.html,
+# e o React Router decide qual tela mostrar. Sem isso, recarregar a página dá erro 404.
+/*    /index.html   200

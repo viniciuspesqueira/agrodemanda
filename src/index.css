@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Cores da identidade AGRODEMANDA: verde (agricultura) + amarelo/terra */
+@theme {
+  --color-mata-50: #f0fdf4;
+  --color-mata-100: #dcfce7;
+  --color-mata-600: #16a34a;
+  --color-mata-700: #15803d;
+  --color-mata-800: #166534;
+  --color-mata-900: #14532d;
+  --color-sol-300: #fde047;
+  --color-sol-400: #facc15;
+  --color-terra-50: #fdf8f3;
+  --color-terra-100: #f5e9dc;
+  --color-terra-600: #a16207;
+  --color-terra-800: #78350f;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  @apply bg-terra-50 text-stone-900 antialiased;
+}
+
+/* Foco bem visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--color-sol-400);
+  outline-offset: 2px;
+}
+
+/* Nos gráficos, o destaque da fatia/barra ativa já é feito pelo próprio
+   Recharts (activeShape), então tiramos o retângulo de foco do navegador. */
+.recharts-wrapper :focus {
+  outline: none;
+}
+
+/* Classes próprias do projeto. No Tailwind v4 elas são declaradas com @utility
+   para poderem ser combinadas com outras classes (ex.: "btn-primary w-full"). */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary { @apply btn bg-mata-800 text-white hover:bg-mata-900; }
+@utility btn-sol { @apply btn bg-sol-400 text-stone-900 hover:bg-sol-300; }
+@utility btn-ghost { @apply btn border-2 border-mata-800 text-mata-800 hover:bg-mata-50; }
+@utility card { @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200; }
+@utility input { @apply w-full rounded-xl border-2 border-stone-300 bg-white px-4 py-3 text-base focus:border-mata-700 focus:outline-none; }
+@utility label { @apply mb-1 block text-sm font-semibold text-stone-700; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+
+  /* Na tela a tabela rola para o lado (overflow-x-auto), mas no papel não dá
+     para rolar: o que passa da largura da folha é cortado. Por isso, na
+     impressão, deixamos tudo visível e compactamos a tabela para caber. */
+  .tabela-print { overflow: visible !important; box-shadow: none; }
+  .tabela-print table { font-size: 10px; }
+  .tabela-print th,
+  .tabela-print td { padding: 4px 6px; }
+  /* Selos de status/prioridade: menores e sempre em uma linha só */
+  .tabela-print .rounded-full { font-size: 9px; padding: 1px 6px; white-space: nowrap; }
+}
